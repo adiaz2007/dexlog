@@ -1,0 +1,29 @@
+name: dexlog
+description: "DexLog - Enciclopedia digital de Pokémon"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.4.0
+  cached_network_image: ^3.4.1
+  flutter_launcher_icons: ^0.14.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/dexlog_icon.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
