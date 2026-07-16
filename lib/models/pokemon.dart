@@ -23,7 +23,8 @@ class Pokemon {
     return Pokemon(
       id: json['id'],
       name: json['name'],
-      imageUrl: json['sprites']['other']['official-artwork']['front_default'] ??
+      imageUrl:
+          json['sprites']['other']['official-artwork']['front_default'] ??
           json['sprites']['front_default'] ??
           '',
       types: (json['types'] as List)
@@ -48,10 +49,7 @@ class PokemonStat {
   PokemonStat({required this.name, required this.baseStat});
 
   factory PokemonStat.fromJson(Map<String, dynamic> json) {
-    return PokemonStat(
-      name: json['stat']['name'],
-      baseStat: json['base_stat'],
-    );
+    return PokemonStat(name: json['stat']['name'], baseStat: json['base_stat']);
   }
 }
 
@@ -84,9 +82,6 @@ class PokemonListItem {
       'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/$id.png';
 
   factory PokemonListItem.fromJson(Map<String, dynamic> json) {
-    return PokemonListItem(
-      name: json['name'],
-      url: json['url'],
-    );
+    return PokemonListItem(name: json['name'], url: json['url']);
   }
 }

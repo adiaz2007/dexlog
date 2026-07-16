@@ -44,3 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 create_git_history.ps1
+env-filter.sh
+rewrite_history.ps1

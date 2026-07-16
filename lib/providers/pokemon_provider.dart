@@ -23,9 +23,7 @@ class PokemonProvider {
   }
 
   Future<Pokemon> getPokemonDetail(int id) async {
-    final response = await http.get(
-      Uri.parse('$_baseUrl/pokemon/$id'),
-    );
+    final response = await http.get(Uri.parse('$_baseUrl/pokemon/$id'));
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
@@ -36,9 +34,7 @@ class PokemonProvider {
   }
 
   Future<String> getPokemonDescription(int id) async {
-    final response = await http.get(
-      Uri.parse('$_baseUrl/pokemon-species/$id'),
-    );
+    final response = await http.get(Uri.parse('$_baseUrl/pokemon-species/$id'));
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);

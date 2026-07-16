@@ -1,6 +1,6 @@
 name: dexlog
 description: "DexLog - Enciclopedia digital de Pokémon"
-publish_to: 'none'
+publish_to: "none"
 version: 1.0.0+1
 
 environment:
@@ -12,6 +12,8 @@ dependencies:
   http: ^1.4.0
   cached_network_image: ^3.4.1
   flutter_launcher_icons: ^0.14.3
+  sqflite: ^2.4.3
+  sqflite_android: ^2.4.3
 
 dev_dependencies:
   flutter_test:

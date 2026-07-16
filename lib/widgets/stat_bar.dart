@@ -47,10 +47,7 @@ class StatBar extends StatelessWidget {
             child: Text(
               '$value',
               textAlign: TextAlign.right,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 12,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
             ),
           ),
           const SizedBox(width: 10),

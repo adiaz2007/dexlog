@@ -7,9 +7,7 @@ class InfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Acerca de'),
-      ),
+      appBar: AppBar(title: const Text('Acerca de')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -40,17 +38,11 @@ class InfoScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               'Enciclopedia Digital Pokémon',
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.secondary,
-              ),
+              style: TextStyle(fontSize: 16, color: AppColors.secondary),
             ),
             const Text(
               'v1.0.0',
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColors.secondary,
-              ),
+              style: TextStyle(fontSize: 14, color: AppColors.secondary),
             ),
             const SizedBox(height: 32),
 
@@ -164,12 +156,7 @@ class InfoScreen extends StatelessWidget {
         children: [
           Icon(icon, color: AppColors.primary, size: 20),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 14),
-            ),
-          ),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
         ],
       ),
     );

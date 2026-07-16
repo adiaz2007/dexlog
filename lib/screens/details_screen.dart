@@ -61,13 +61,13 @@ class _DetailsScreenState extends State<DetailsScreen> {
               child: CircularProgressIndicator(color: AppColors.primary),
             )
           : _pokemon == null
-              ? const Center(child: Text('Error al cargar el Pokémon'))
-              : CustomScrollView(
-                  slivers: [
-                    _buildAppBar(),
-                    SliverToBoxAdapter(child: _buildBody()),
-                  ],
-                ),
+          ? const Center(child: Text('Error al cargar el Pokémon'))
+          : CustomScrollView(
+              slivers: [
+                _buildAppBar(),
+                SliverToBoxAdapter(child: _buildBody()),
+              ],
+            ),
     );
   }
 
@@ -82,10 +82,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                AppColors.primary,
-                AppColors.primary.withAlpha(200),
-              ],
+              colors: [AppColors.primary, AppColors.primary.withAlpha(200)],
             ),
           ),
           child: Stack(
@@ -113,8 +110,8 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         fit: BoxFit.contain,
                         placeholder: (context, url) =>
                             const CircularProgressIndicator(
-                          color: Colors.white,
-                        ),
+                              color: Colors.white,
+                            ),
                         errorWidget: (context, url, error) => const Icon(
                           Icons.catching_pokemon,
                           size: 100,
@@ -164,10 +161,12 @@ class _DetailsScreenState extends State<DetailsScreen> {
           // Tipos
           Row(
             children: _pokemon!.types
-                .map((t) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: PokemonTypeChip(type: t),
-                    ))
+                .map(
+                  (t) => Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: PokemonTypeChip(type: t),
+                  ),
+                )
                 .toList(),
           ),
           const SizedBox(height: 20),
@@ -215,8 +214,9 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   a.name.replaceAll('-', ' ').toUpperCase(),
                   style: const TextStyle(fontSize: 12),
                 ),
-                backgroundColor:
-                    a.isHidden ? AppColors.secondary.withAlpha(30) : AppColors.primary.withAlpha(30),
+                backgroundColor: a.isHidden
+                    ? AppColors.secondary.withAlpha(30)
+                    : AppColors.primary.withAlpha(30),
                 side: BorderSide.none,
               );
             }).toList(),
@@ -238,10 +238,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
-      ),
+      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
     );
   }
 

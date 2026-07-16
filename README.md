@@ -25,12 +25,12 @@ DexLog te permite explorar el mundo Pokémon directamente desde tu dispositivo m
 
 La aplicación cuenta con **4 vistas principales**:
 
-| Pantalla | Descripción |
-|----------|-------------|
-| **HomeScreen** | Pantalla principal con la Pokédex en formato grid con scroll infinito |
-| **SearchScreen** | Buscador de Pokémon por nombre con resultados en tiempo real |
+| Pantalla          | Descripción                                                                       |
+| ----------------- | --------------------------------------------------------------------------------- |
+| **HomeScreen**    | Pantalla principal con la Pokédex en formato grid con scroll infinito             |
+| **SearchScreen**  | Buscador de Pokémon por nombre con resultados en tiempo real                      |
 | **DetailsScreen** | Vista detallada con imagen, tipos, estadísticas base, habilidades y datos físicos |
-| **InfoScreen** | Información del desarrollador con CircleAvatar y detalles de la aplicación |
+| **InfoScreen**    | Información del desarrollador con CircleAvatar y detalles de la aplicación        |
 
 ## 🎨 Identidad Visual
 

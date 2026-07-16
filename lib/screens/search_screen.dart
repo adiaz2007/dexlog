@@ -61,9 +61,7 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Buscar Pokémon'),
-      ),
+      appBar: AppBar(title: const Text('Buscar Pokémon')),
       body: Column(
         children: [
           Padding(
@@ -73,8 +71,10 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: _onSearch,
               decoration: InputDecoration(
                 hintText: 'Escribe el nombre del Pokémon...',
-                prefixIcon:
-                    const Icon(Icons.search, color: AppColors.secondary),
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: AppColors.secondary,
+                ),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
@@ -88,52 +88,54 @@ class _SearchScreenState extends State<SearchScreen> {
           Expanded(
             child: _isLoading
                 ? const Center(
-                    child:
-                        CircularProgressIndicator(color: AppColors.primary),
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   )
                 : _filtered.isEmpty
-                    ? const Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.search_off,
-                                size: 64, color: AppColors.secondary),
-                            SizedBox(height: 12),
-                            Text(
-                              'No se encontraron Pokémon',
-                              style: TextStyle(color: AppColors.secondary),
-                            ),
-                          ],
+                ? const Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.search_off,
+                          size: 64,
+                          color: AppColors.secondary,
                         ),
-                      )
-                    : GridView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                        SizedBox(height: 12),
+                        Text(
+                          'No se encontraron Pokémon',
+                          style: TextStyle(color: AppColors.secondary),
+                        ),
+                      ],
+                    ),
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           childAspectRatio: 0.8,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
-                        itemCount: _filtered.length,
-                        itemBuilder: (context, index) {
-                          final pokemon = _filtered[index];
-                          return PokemonCard(
-                            pokemon: pokemon,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => DetailsScreen(
-                                    pokemonId: pokemon.id,
-                                    pokemonName: pokemon.name,
-                                  ),
-                                ),
-                              );
-                            },
+                    itemCount: _filtered.length,
+                    itemBuilder: (context, index) {
+                      final pokemon = _filtered[index];
+                      return PokemonCard(
+                        pokemon: pokemon,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => DetailsScreen(
+                                pokemonId: pokemon.id,
+                                pokemonName: pokemon.name,
+                              ),
+                            ),
                           );
                         },
-                      ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

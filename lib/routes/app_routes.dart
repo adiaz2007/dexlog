@@ -11,8 +11,8 @@ class AppRoutes {
   static const String search = '/search';
 
   static Map<String, WidgetBuilder> get routes => {
-        home: (_) => const HomeScreen(),
-        info: (_) => const InfoScreen(),
-        search: (_) => const SearchScreen(),
-      };
+    home: (_) => const HomeScreen(),
+    info: (_) => const InfoScreen(),
+    search: (_) => const SearchScreen(),
+  };
 }

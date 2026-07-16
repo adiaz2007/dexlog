@@ -45,8 +45,10 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _isLoading = true);
 
     try {
-      final newPokemon =
-          await _provider.getPokemonList(offset: _offset, limit: _limit);
+      final newPokemon = await _provider.getPokemonList(
+        offset: _offset,
+        limit: _limit,
+      );
       if (mounted) {
         setState(() {
           _pokemonList.addAll(newPokemon);
@@ -180,10 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Text(
                 'Pokédex',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -191,32 +190,28 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverPadding(
             padding: const EdgeInsets.all(16),
             sliver: SliverGrid(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  if (index >= _pokemonList.length) {
-                    return const Center(
-                      child:
-                          CircularProgressIndicator(color: AppColors.primary),
-                    );
-                  }
-                  final pokemon = _pokemonList[index];
-                  return PokemonCard(
-                    pokemon: pokemon,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => DetailsScreen(
-                            pokemonId: pokemon.id,
-                            pokemonName: pokemon.name,
-                          ),
-                        ),
-                      );
-                    },
+              delegate: SliverChildBuilderDelegate((context, index) {
+                if (index >= _pokemonList.length) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   );
-                },
-                childCount: _pokemonList.length + (_hasMore ? 1 : 0),
-              ),
+                }
+                final pokemon = _pokemonList[index];
+                return PokemonCard(
+                  pokemon: pokemon,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DetailsScreen(
+                          pokemonId: pokemon.id,
+                          pokemonName: pokemon.name,
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }, childCount: _pokemonList.length + (_hasMore ? 1 : 0)),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 0.8,
