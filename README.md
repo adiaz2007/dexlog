@@ -95,6 +95,6 @@ Puedes descargar e instalar la aplicación directamente en tu dispositivo Androi
 
 ---
 <div align="center">
-  <i>Hecho con ❤️ para el proyecto final de Programación Móvil</i>
+  <i>Hecho con ❤️ para el proyecto final de Programación 3</i>
 </div>
 
