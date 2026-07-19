@@ -76,6 +76,14 @@ class InfoScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Pokémon favorito: Snorlax',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.secondary,
+                      ),
+                    ),
                     const SizedBox(height: 24),
                     // Andrés
                     _buildDeveloperAvatar(
@@ -88,6 +96,14 @@ class InfoScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Pokémon favorito: Gengar',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.secondary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -103,7 +119,6 @@ class InfoScreen extends StatelessWidget {
                     _buildInfoRow(Icons.school, 'Materia: Programación 3'),
                     _buildInfoRow(Icons.code, 'Stack: Flutter & Dart'),
                     _buildInfoRow(Icons.api, 'API: PokeAPI v2'),
-                    _buildInfoRow(Icons.favorite, 'Pokémon favorito: Pikachu'),
                   ],
                 ),
               ),
