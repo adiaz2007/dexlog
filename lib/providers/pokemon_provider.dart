@@ -87,4 +87,56 @@ class PokemonProvider {
       return 'Sin descripción disponible.';
     }
   }
+
+  Future<List<Map<String, dynamic>>> getEvolutionChain(int pokemonId) async {
+    // Primero obtener el URL de la cadena evolutiva
+    final speciesResponse = await http.get(Uri.parse('$_baseUrl/pokemon-species/$pokemonId'));
+    if (speciesResponse.statusCode != 200) return [];
+
+    final speciesData = json.decode(speciesResponse.body);
+    final evolutionUrl = speciesData['evolution_chain']['url'] as String;
+
+    final evoResponse = await http.get(Uri.parse(evolutionUrl));
+    if (evoResponse.statusCode != 200) return [];
+
+    final evoData = json.decode(evoResponse.body);
+    final List<Map<String, dynamic>> chain = [];
+    _parseEvolutionChain(evoData['chain'], chain);
+    return chain;
+  }
+
+  void _parseEvolutionChain(Map<String, dynamic> node, List<Map<String, dynamic>> chain) {
+    final speciesUrl = node['species']['url'] as String;
+    final parts = speciesUrl.split('/');
+    final id = int.parse(parts[parts.length - 2]);
+
+    String? trigger;
+    String? detail;
+    if (node['evolution_details'] != null && (node['evolution_details'] as List).isNotEmpty) {
+      final evoDetail = (node['evolution_details'] as List).first;
+      trigger = evoDetail['trigger']?['name'];
+      if (evoDetail['min_level'] != null) {
+        detail = 'Nv. ${evoDetail['min_level']}';
+      } else if (evoDetail['item'] != null) {
+        detail = evoDetail['item']['name'].toString().replaceAll('-', ' ');
+      } else if (evoDetail['min_happiness'] != null) {
+        detail = 'Felicidad ${evoDetail['min_happiness']}';
+      } else if (trigger == 'trade') {
+        detail = 'Intercambio';
+      }
+    }
+
+    chain.add({
+      'id': id,
+      'name': node['species']['name'],
+      'imageUrl': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/$id.png',
+      'trigger': trigger,
+      'detail': detail,
+    });
+
+    final evolvesTo = node['evolves_to'] as List;
+    for (final next in evolvesTo) {
+      _parseEvolutionChain(next, chain);
+    }
+  }
 }

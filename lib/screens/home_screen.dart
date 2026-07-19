@@ -6,6 +6,7 @@ import '../widgets/pokemon_card.dart';
 import 'details_screen.dart';
 import 'search_screen.dart';
 import 'info_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _offset = 0;
   static const int _limit = 20;
   int _currentIndex = 0;
+  final GlobalKey<FavoritesScreenState> _favoritesKey = GlobalKey<FavoritesScreenState>();
 
   @override
   void initState() {
@@ -81,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final screens = [
       _buildHomeContent(),
       const SearchScreen(),
+      FavoritesScreen(key: _favoritesKey),
       const InfoScreen(),
     ];
 
@@ -100,7 +103,13 @@ class _HomeScreenState extends State<HomeScreen> {
       body: screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
-        onTap: (i) => setState(() => _currentIndex = i),
+        type: BottomNavigationBarType.fixed,
+        onTap: (i) {
+          setState(() => _currentIndex = i);
+          if (i == 2) {
+            _favoritesKey.currentState?.reload();
+          }
+        },
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_rounded),
@@ -109,6 +118,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.search_rounded),
             label: 'Buscar',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.book_rounded),
+            label: 'Mi DexLog',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.info_rounded),

@@ -5,6 +5,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../models/pokemon.dart';
 import '../providers/pokemon_provider.dart';
 import '../themes/app_theme.dart';
+import '../themes/type_colors.dart';
+import '../providers/favorites_service.dart';
 import '../widgets/pokemon_type_chip.dart';
 import '../widgets/stat_bar.dart';
 
@@ -28,14 +30,17 @@ class _DetailsScreenState extends State<DetailsScreen> {
   final FlutterTts _flutterTts = FlutterTts();
   Pokemon? _pokemon;
   String _description = '';
+  List<Map<String, dynamic>> _evolutionChain = [];
   bool _isLoading = true;
   bool _isPlayingCry = false;
   bool _isSpeakingName = false;
+  String? _favoriteStatus;
 
   @override
   void initState() {
     super.initState();
     _loadPokemon();
+    _loadFavoriteStatus();
     _audioPlayer.onPlayerStateChanged.listen((state) {
       if (mounted) {
         setState(() => _isPlayingCry = state == PlayerState.playing);
@@ -71,16 +76,49 @@ class _DetailsScreenState extends State<DetailsScreen> {
     await _flutterTts.speak(_pokemon!.name);
   }
 
+  Future<void> _loadFavoriteStatus() async {
+    try {
+      final status = await FavoritesService.getStatus(widget.pokemonId);
+      if (mounted) {
+        setState(() => _favoriteStatus = status);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _toggleFavoriteStatus() async {
+    try {
+      if (_favoriteStatus == null) {
+        await FavoritesService.addFavorite(widget.pokemonId, widget.pokemonName, status: 'seen');
+        setState(() => _favoriteStatus = 'seen');
+      } else if (_favoriteStatus == 'seen') {
+        await FavoritesService.updateStatus(widget.pokemonId, 'caught');
+        setState(() => _favoriteStatus = 'caught');
+      } else {
+        await FavoritesService.removeFavorite(widget.pokemonId);
+        setState(() => _favoriteStatus = null);
+      }
+    } catch (_) {}
+  }
+
   Future<void> _loadPokemon() async {
     try {
-      final results = await Future.wait([
-        _provider.getPokemonDetail(widget.pokemonId),
-        _provider.getPokemonDescription(widget.pokemonId),
-      ]);
+      final detailFuture = _provider.getPokemonDetail(widget.pokemonId);
+      final descFuture = _provider.getPokemonDescription(widget.pokemonId);
+
+      final detail = await detailFuture;
+      final desc = await descFuture;
+
+      // Cargar evolución por separado para que no bloquee si falla
+      List<Map<String, dynamic>> evoChain = [];
+      try {
+        evoChain = await _provider.getEvolutionChain(widget.pokemonId);
+      } catch (_) {}
+
       if (mounted) {
         setState(() {
-          _pokemon = results[0] as Pokemon;
-          _description = results[1] as String;
+          _pokemon = detail;
+          _description = desc;
+          _evolutionChain = evoChain;
           _isLoading = false;
         });
       }
@@ -111,18 +149,30 @@ class _DetailsScreenState extends State<DetailsScreen> {
   }
 
   Widget _buildAppBar() {
+    final gradient = _pokemon != null 
+        ? TypeColors.getGradient(_pokemon!.types)
+        : LinearGradient(colors: [AppColors.primary, AppColors.primary.withAlpha(200)]);
+
     return SliverAppBar(
       expandedHeight: 280,
       pinned: true,
-      backgroundColor: AppColors.primary,
+      backgroundColor: _pokemon != null ? TypeColors.getColor(_pokemon!.types.first) : AppColors.primary,
+      actions: [
+        IconButton(
+          icon: Icon(
+            _favoriteStatus == 'caught' ? Icons.catching_pokemon : 
+            _favoriteStatus == 'seen' ? Icons.visibility : Icons.catching_pokemon_outlined,
+            color: _favoriteStatus != null ? Colors.yellowAccent : Colors.white,
+          ),
+          onPressed: _toggleFavoriteStatus,
+          tooltip: _favoriteStatus == 'caught' ? 'Capturado' : 
+                   _favoriteStatus == 'seen' ? 'Visto' : 'Marcar',
+        ),
+      ],
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.primary, AppColors.primary.withAlpha(200)],
-            ),
+            gradient: gradient,
           ),
           child: Stack(
             children: [
@@ -320,10 +370,101 @@ class _DetailsScreenState extends State<DetailsScreen> {
           _buildSectionTitle('Estadísticas Base'),
           const SizedBox(height: 8),
           ..._pokemon!.stats.map(
-            (s) => StatBar(label: s.name, value: s.baseStat),
+            (s) => StatBar(
+              label: s.name, 
+              value: s.baseStat,
+              color: TypeColors.getColor(_pokemon!.types.first),
+            ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
+
+          // Evoluciones
+          if (_evolutionChain.isNotEmpty) ... [
+            _buildSectionTitle('Cadena Evolutiva'),
+            const SizedBox(height: 16),
+            _buildEvolutionChain(),
+            const SizedBox(height: 20),
+          ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildEvolutionChain() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: _evolutionChain.asMap().entries.map((entry) {
+          final index = entry.key;
+          final evo = entry.value;
+          final isLast = index == _evolutionChain.length - 1;
+          
+          return Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  if (evo['id'] != widget.pokemonId) {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DetailsScreen(
+                          pokemonId: evo['id'],
+                          pokemonName: evo['name'],
+                        ),
+                      ),
+                    );
+                  }
+                },
+                child: Column(
+                  children: [
+                    Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        color: evo['id'] == widget.pokemonId 
+                            ? TypeColors.getColor(_pokemon!.types.first).withAlpha(50)
+                            : Colors.grey.withAlpha(30),
+                        shape: BoxShape.circle,
+                        border: evo['id'] == widget.pokemonId 
+                            ? Border.all(color: TypeColors.getColor(_pokemon!.types.first), width: 2)
+                            : null,
+                      ),
+                      child: CachedNetworkImage(
+                        imageUrl: evo['imageUrl'],
+                        placeholder: (context, url) => const Padding(
+                          padding: EdgeInsets.all(20.0),
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        errorWidget: (context, url, error) => const Icon(Icons.error),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      evo['name'][0].toUpperCase() + evo['name'].substring(1),
+                      style: TextStyle(
+                        fontWeight: evo['id'] == widget.pokemonId ? FontWeight.bold : FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (!isLast)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Column(
+                    children: [
+                      const Icon(Icons.arrow_forward, color: AppColors.secondary),
+                      if (evo['detail'] != null)
+                        Text(
+                          evo['detail'],
+                          style: const TextStyle(fontSize: 10, color: AppColors.secondary),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        }).toList(),
       ),
     );
   }

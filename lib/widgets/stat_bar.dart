@@ -5,12 +5,14 @@ class StatBar extends StatelessWidget {
   final String label;
   final int value;
   final int maxValue;
+  final Color? color;
 
   const StatBar({
     super.key,
     required this.label,
     required this.value,
     this.maxValue = 255,
+    this.color,
   });
 
   static const Map<String, String> statNames = {
@@ -59,7 +61,7 @@ class StatBar extends StatelessWidget {
                 minHeight: 8,
                 backgroundColor: Colors.grey.shade200,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  percentage > 0.5 ? Colors.green : AppColors.primary,
+                  color ?? (percentage > 0.5 ? Colors.green : AppColors.primary),
                 ),
               ),
             ),
