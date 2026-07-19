@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import '../models/pokemon.dart';
 import '../providers/pokemon_provider.dart';
 import '../themes/app_theme.dart';
@@ -22,14 +24,51 @@ class DetailsScreen extends StatefulWidget {
 
 class _DetailsScreenState extends State<DetailsScreen> {
   final PokemonProvider _provider = PokemonProvider();
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  final FlutterTts _flutterTts = FlutterTts();
   Pokemon? _pokemon;
   String _description = '';
   bool _isLoading = true;
+  bool _isPlayingCry = false;
+  bool _isSpeakingName = false;
 
   @override
   void initState() {
     super.initState();
     _loadPokemon();
+    _audioPlayer.onPlayerStateChanged.listen((state) {
+      if (mounted) {
+        setState(() => _isPlayingCry = state == PlayerState.playing);
+      }
+    });
+    _flutterTts.setLanguage('en-US');
+    _flutterTts.setSpeechRate(0.4);
+    _flutterTts.setStartHandler(() {
+      if (mounted) setState(() => _isSpeakingName = true);
+    });
+    _flutterTts.setCompletionHandler(() {
+      if (mounted) setState(() => _isSpeakingName = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    _flutterTts.stop();
+    super.dispose();
+  }
+
+  Future<void> _playCry() async {
+    final cryUrl =
+        'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${widget.pokemonId}.ogg';
+    try {
+      await _audioPlayer.play(UrlSource(cryUrl));
+    } catch (_) {}
+  }
+
+  Future<void> _speakName() async {
+    if (_pokemon == null) return;
+    await _flutterTts.speak(_pokemon!.name);
   }
 
   Future<void> _loadPokemon() async {
@@ -179,6 +218,60 @@ class _DetailsScreenState extends State<DetailsScreen> {
               color: AppColors.secondary,
               height: 1.5,
             ),
+          ),
+          const SizedBox(height: 16),
+
+          // Sonidos del Pokémon
+          _buildSectionTitle('Sonidos'),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: _playCry,
+                  icon: Icon(
+                    _isPlayingCry
+                        ? Icons.graphic_eq
+                        : Icons.music_note_outlined,
+                    color: Colors.white,
+                  ),
+                  label: Text(
+                    _isPlayingCry ? 'Reproduciendo...' : 'Grito',
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: _speakName,
+                  icon: Icon(
+                    _isSpeakingName
+                        ? Icons.record_voice_over
+                        : Icons.record_voice_over_outlined,
+                    color: Colors.white,
+                  ),
+                  label: Text(
+                    _isSpeakingName ? 'Hablando...' : 'Nombre',
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.secondary,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 24),
 

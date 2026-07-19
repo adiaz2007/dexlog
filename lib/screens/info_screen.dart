@@ -20,10 +20,13 @@ class InfoScreen extends StatelessWidget {
                 color: AppColors.primary.withAlpha(25),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.catching_pokemon,
-                size: 80,
-                color: AppColors.primary,
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/dexlog_icon.png',
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -46,44 +49,50 @@ class InfoScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            // Tarjeta del desarrollador
+            // Tarjeta de desarrolladores
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
                     const Text(
-                      'Desarrollador',
+                      'Desarrolladores',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 20),
-                    const CircleAvatar(
-                      radius: 55,
-                      backgroundColor: AppColors.primary,
-                      child: CircleAvatar(
-                        radius: 52,
-                        backgroundColor: AppColors.secondary,
-                        child: Icon(
-                          Icons.person,
-                          size: 60,
-                          color: Colors.white,
-                        ),
+                    // Khalil
+                    _buildDeveloperAvatar(
+                      'assets/khalil.png',
+                      'Khalil',
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Khalil',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    // Andrés
+                    _buildDeveloperAvatar(
+                      'assets/foto andres.png',
+                      'Andrés',
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Andrés',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                      'DexLog Dev',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Estudiante de Desarrollo de Software',
+                      'Estudiantes de ING.de istemas',
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.secondary,
@@ -91,7 +100,7 @@ class InfoScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
-                    _buildInfoRow(Icons.school, 'Materia: Programación Móvil'),
+                    _buildInfoRow(Icons.school, 'Materia: Programación 3'),
                     _buildInfoRow(Icons.code, 'Stack: Flutter & Dart'),
                     _buildInfoRow(Icons.api, 'API: PokeAPI v2'),
                     _buildInfoRow(Icons.favorite, 'Pokémon favorito: Pikachu'),
@@ -145,6 +154,19 @@ class InfoScreen extends StatelessWidget {
             const SizedBox(height: 20),
           ],
         ),
+      ),
+    );
+  }
+
+  static Widget _buildDeveloperAvatar(String assetPath, String name) {
+    return CircleAvatar(
+      radius: 55,
+      backgroundColor: AppColors.primary,
+      child: CircleAvatar(
+        radius: 52,
+        backgroundImage: AssetImage(assetPath),
+        onBackgroundImageError: (_, __) {},
+        child: null,
       ),
     );
   }

@@ -42,19 +42,27 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadMore() async {
     if (_isLoading) return;
+    if (_offset >= 1025) {
+      setState(() => _hasMore = false);
+      return;
+    }
     setState(() => _isLoading = true);
 
     try {
+      final remaining = 1025 - _offset;
+      final fetchLimit = _limit > remaining ? remaining : _limit;
       final newPokemon = await _provider.getPokemonList(
         offset: _offset,
-        limit: _limit,
+        limit: fetchLimit,
       );
       if (mounted) {
         setState(() {
           _pokemonList.addAll(newPokemon);
-          _offset += _limit;
+          _offset += fetchLimit;
           _isLoading = false;
-          if (newPokemon.length < _limit) _hasMore = false;
+          if (newPokemon.length < fetchLimit || _offset >= 1025) {
+            _hasMore = false;
+          }
         });
       }
     } catch (e) {
@@ -82,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.catching_pokemon, size: 28),
+                  Image.asset('assets/dexlog_icon.png', height: 32),
                   const SizedBox(width: 8),
                   const Text('DEXLOG'),
                 ],
@@ -167,10 +175,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.catching_pokemon,
-                    size: 60,
-                    color: Colors.white.withAlpha(80),
+                  Image.asset(
+                    'assets/dexlog_icon.png',
+                    height: 60,
+                    opacity: const AlwaysStoppedAnimation(0.4),
                   ),
                 ],
               ),

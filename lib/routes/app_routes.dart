@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
-import '../screens/details_screen.dart';
 import '../screens/info_screen.dart';
 import '../screens/search_screen.dart';
 
