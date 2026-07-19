@@ -5,104 +5,96 @@
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![PokeAPI](https://img.shields.io/badge/PokeAPI-EF5350?style=for-the-badge&logo=pokemon&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
-**DexLog** es una aplicación móvil desarrollada con Flutter que funciona como una enciclopedia digital para explorar información detallada de Pokémon, consumiendo datos de la [PokeAPI](https://pokeapi.co/).
+**DexLog** es una aplicación móvil desarrollada con Flutter que funciona como una enciclopedia digital interactiva para explorar información detallada de Pokémon, consumiendo datos en tiempo real de la [PokeAPI](https://pokeapi.co/).
 
 </div>
 
 ---
 
-## 📱 ¿Qué hace DexLog?
+## ✨ Características Principales
 
-DexLog te permite explorar el mundo Pokémon directamente desde tu dispositivo móvil:
+DexLog te permite explorar el mundo Pokémon directamente desde tu dispositivo móvil con funciones avanzadas:
 
-- **Explorar Pokémon**: Navega por una lista completa de Pokémon con scroll infinito
-- **Buscar**: Encuentra cualquier Pokémon por nombre usando el buscador integrado
-- **Detalles completos**: Visualiza estadísticas, tipos, habilidades, altura y peso de cada Pokémon
-- **Información del desarrollador**: Conoce al creador de la aplicación
+- 🔍 **Exploración y Búsqueda**: Navega por una lista completa de Pokémon con scroll infinito o encuentra tu favorito rápidamente usando el buscador integrado.
+- 📊 **Detalles Exhaustivos**: Visualiza estadísticas base (con barras de progreso), tipos, habilidades, altura, peso y sprites oficiales de cada Pokémon.
+- ⭐ **Sistema de Favoritos**: Guarda tus Pokémon preferidos localmente usando una base de datos SQLite para acceder a ellos incluso sin conexión.
+- 🔊 **Text-to-Speech (TTS)**: Escucha la descripción y los datos de los Pokémon leídos en voz alta gracias a la integración de síntesis de voz.
+- 🎵 **Efectos de Sonido**: Experiencia inmersiva con sonidos de interfaz y el clásico sonido de curación Pokémon.
+- 🎨 **Diseño Temático**: Colores dinámicos basados en los tipos de Pokémon y una interfaz limpia y moderna.
 
-## 📸 Pantallas
+## 📱 Pantallas de la Aplicación
 
-La aplicación cuenta con **4 vistas principales**:
+La aplicación cuenta con **5 vistas principales**:
 
-| Pantalla          | Descripción                                                                       |
-| ----------------- | --------------------------------------------------------------------------------- |
-| **HomeScreen**    | Pantalla principal con la Pokédex en formato grid con scroll infinito             |
-| **SearchScreen**  | Buscador de Pokémon por nombre con resultados en tiempo real                      |
-| **DetailsScreen** | Vista detallada con imagen, tipos, estadísticas base, habilidades y datos físicos |
-| **InfoScreen**    | Información del desarrollador con CircleAvatar y detalles de la aplicación        |
+| Pantalla | Descripción |
+| :--- | :--- |
+| 🏠 **HomeScreen** | Pantalla principal con la Pokédex en formato grid y scroll infinito. |
+| 🔍 **SearchScreen** | Buscador de Pokémon por nombre con resultados en tiempo real. |
+| ⭐ **FavoritesScreen** | Galería de los Pokémon que has marcado como favoritos (almacenamiento local). |
+| 📊 **DetailsScreen** | Vista detallada con imagen, tipos, estadísticas base, habilidades, botón de favoritos y lectura por voz. |
+| ℹ️ **InfoScreen** | Información del desarrollador y detalles técnicos de la aplicación. |
 
 ## 🎨 Identidad Visual
 
 - **Color Primario**: `#DD4D4C` (Rojo Pokéball)
 - **Color Secundario**: `#4E5C68` (Gris azulado)
 - **Tipografía**: Cooper BT
-- **Logo**: Fusión de Pokéball con nodos de conexión, representando la integración entre el universo Pokémon y la estructura tecnológica de datos
+- **Logo**: Fusión de una Pokéball con nodos de conexión, representando la integración entre el universo Pokémon y la estructura tecnológica de datos.
 
-## 🛠️ Tecnologías
+## 🛠️ Tecnologías y Paquetes
 
-- **Flutter** - Framework de desarrollo multiplataforma
-- **Dart** - Lenguaje de programación
-- **PokeAPI v2** - API REST de datos Pokémon
-- **cached_network_image** - Caché de imágenes de red
-- **http** - Cliente HTTP para consumo de API
+- **Framework**: Flutter & Dart
+- **API**: PokeAPI v2 (REST)
+- **Base de Datos**: `sqflite` (SQLite para almacenamiento local de favoritos)
+- **Multimedia**: `audioplayers` (Efectos de sonido) y `flutter_tts` (Síntesis de voz)
+- **Red y Caché**: `http` (Peticiones REST) y `cached_network_image` (Caché de imágenes)
 
 ## 📂 Estructura del Proyecto
 
-```
+```text
 lib/
-├── main.dart                  # Punto de entrada de la app
+├── main.dart                  # Punto de entrada y configuración de la app
 ├── models/
 │   └── pokemon.dart           # Modelos de datos (Pokemon, Stats, Abilities)
 ├── providers/
-│   └── pokemon_provider.dart  # Servicio de consumo de API
+│   ├── pokemon_provider.dart  # Servicio de consumo de PokeAPI
+│   └── favorites_service.dart # Servicio de base de datos SQLite
 ├── routes/
-│   └── app_routes.dart        # Definición de rutas
+│   └── app_routes.dart        # Definición de rutas de navegación
 ├── screens/
-│   ├── home_screen.dart       # Pantalla principal con Pokédex
-│   ├── details_screen.dart    # Detalle de Pokémon
+│   ├── home_screen.dart       # Pantalla principal (Pokédex)
+│   ├── details_screen.dart    # Detalle del Pokémon (TTS, Favoritos)
 │   ├── search_screen.dart     # Búsqueda de Pokémon
+│   ├── favorites_screen.dart  # Lista de Pokémon favoritos
 │   └── info_screen.dart       # Info del desarrollador
 ├── themes/
-│   └── app_theme.dart         # Tema y colores de la app
+│   ├── app_theme.dart         # Tema global y colores de la app
+│   └── type_colors.dart       # Colores específicos por tipo de Pokémon
 └── widgets/
     ├── pokemon_card.dart      # Tarjeta de Pokémon para el grid
-    ├── pokemon_type_chip.dart # Chip de tipo de Pokémon
-    └── stat_bar.dart          # Barra de estadísticas
+    ├── pokemon_type_chip.dart # Chip visual para los tipos
+    └── stat_bar.dart          # Barra animada de estadísticas
 ```
 
-## 🚀 Cómo ejecutar
 
-1. Asegúrate de tener Flutter instalado
-2. Clona el repositorio:
-   ```bash
-   git clone https://github.com/tu-usuario/dexlog.git
-   ```
-3. Instala las dependencias:
-   ```bash
-   flutter pub get
-   ```
-4. Ejecuta la aplicación:
-   ```bash
-   flutter run
-   ```
+## 📦 Descargar APK
 
-## 📦 Generar APK
+Puedes descargar e instalar la aplicación directamente en tu dispositivo Android:
 
-```bash
-flutter build apk --release
-```
+📥 **[Descargar DexLog APK](https://drive.google.com/file/d/1HSqVNZBV6KxZPP94IjO4o_mZLjXXSNtc/view?usp=drive_link)**
 
-El archivo APK se generará en `build/app/outputs/flutter-apk/app-release.apk`
 
 ## 👨‍💻 Desarrollador
 
-- **Materia**: Programación Móvil
+- **Autor**: Andrés Kharajli
+- **Materia**: Programación 3
+- **Institución**: Universidad de Margarita (UNIMAR)
 - **Stack**: Flutter & Dart
-- **API utilizada**: [PokeAPI v2](https://pokeapi.co/)
 
 ---
-
 <div align="center">
-  <strong>Hecho con ❤️ y Flutter</strong>
+  <i>Hecho con ❤️ para el proyecto final de Programación Móvil</i>
 </div>
+
